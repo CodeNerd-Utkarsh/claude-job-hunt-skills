@@ -1,0 +1,12 @@
+{
+  "name": "job-hunt-skills",
+  "version": "0.1.0",
+  "description": "Skills for an honest, human-in-the-loop job hunt with Claude Code: build an ATS-friendly resume, find fresh matching jobs, and apply through your own browser with Claude in Chrome. Ships a sanitizer hook that blocks harmful tool calls.",
+  "author": {
+    "name": "Utkarsh Singh",
+    "url": "https://utkarsh-dev-one.vercel.app"
+  },
+  "repository": "https://github.com/CodeNerd-Utkarsh/claude-job-hunt-skills",
+  "license": "MIT",
+  "keywords": ["job-search", "resume", "career", "claude-in-chrome", "automation", "safety", "hooks"]
+}

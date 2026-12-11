@@ -1,0 +1,12 @@
+{
+  "name": "claude-job-hunt-skills",
+  "private": true,
+  "type": "module",
+  "description": "Claude Code job-hunt skills and sanitizer hook",
+  "license": "MIT",
+  "engines": { "node": ">=20" },
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "test": "node scripts/validate.mjs && node --test tests/sanitizer.test.mjs"
+  }
+}

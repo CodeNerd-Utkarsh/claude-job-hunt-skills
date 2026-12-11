@@ -1,0 +1,19 @@
+{
+  "name": "claude-job-hunt-skills",
+  "owner": {
+    "name": "Utkarsh Singh",
+    "url": "https://utkarsh-dev-one.vercel.app"
+  },
+  "metadata": {
+    "description": "Job-hunt skills for Claude Code by Utkarsh Singh."
+  },
+  "plugins": [
+    {
+      "name": "job-hunt-skills",
+      "source": "./",
+      "description": "4 skills for profile setup, resume building, finding fresh jobs and applying with a human in the loop, plus a sanitizer hook.",
+      "version": "0.1.0",
+      "license": "MIT"
+    }
+  ]
+}
