@@ -1,0 +1,15 @@
+{
+  "description": "Job-hunt sanitizer: denies destructive, data-leaking and human-only tool calls before they run",
+  "hooks": {
+    "PreToolUse": [
+      {
+        "matcher": "Bash|Write|Edit|MultiEdit|NotebookEdit",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sanitizer.mjs\"", "timeout": 10 }]
+      },
+      {
+        "matcher": "mcp__claude-in-chrome__.*",
+        "hooks": [{ "type": "command", "command": "node \"${CLAUDE_PLUGIN_ROOT}/hooks/sanitizer.mjs\"", "timeout": 10 }]
+      }
+    ]
+  }
+}
