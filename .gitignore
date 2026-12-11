@@ -1,0 +1,6 @@
+# Candidate workspace: personal data, never commit
+job-hunt/
+.DS_Store
+node_modules/
+.env
+.env.*
