@@ -1,0 +1,107 @@
+\documentclass[10pt,a4paper]{article}
+
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{charter}
+\usepackage[left=1.45cm,right=1.45cm,top=1.2cm,bottom=1.2cm]{geometry}
+\usepackage{titlesec}
+\usepackage{enumitem}
+\usepackage{xcolor}
+\usepackage[hidelinks]{hyperref}
+\usepackage{array}
+\usepackage{needspace}
+
+% ---------- ATS: make the PDF text layer copy/parse as plain Unicode ----------
+\ifdefined\pdfgentounicode % pdfLaTeX only; XeTeX/Tectonic map glyphs natively
+  \input{glyphtounicode}
+  \pdfgentounicode=1
+\fi
+
+% ---------- palette ----------
+\definecolor{ink}{HTML}{111111}
+\definecolor{accent}{HTML}{1F3A5F}
+\definecolor{muted}{HTML}{555555}
+\definecolor{rule}{HTML}{C9D2DD}
+
+\color{ink}
+\hypersetup{colorlinks=true, urlcolor=accent, linkcolor=accent}
+
+% ---------- section headings ----------
+\titleformat{\section}
+  {\normalfont\large\bfseries\color{accent}}
+  {}{0em}{\MakeUppercase}[\vspace{-0.7em}{\color{rule}\rule{\linewidth}{0.8pt}}]
+\titlespacing*{\section}{0pt}{0.8em}{0.45em}
+
+% ---------- role heading: employer + title left, dates right ----------
+\newcommand{\role}[3]{%
+  \needspace{5\baselineskip}% never strand a role heading at the bottom of a page
+  \noindent\begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    \textbf{#1} \textcolor{muted}{$\vert$} #2 & \textcolor{muted}{#3} \\
+  \end{tabular*}%
+}
+
+% ---------- bullets ----------
+\setlist[itemize]{leftmargin=1.1em, topsep=0.2em, itemsep=0.1em, parsep=0pt,
+                  label=\textcolor{accent}{\small$\bullet$}}
+
+\newcommand{\dotsep}{\ \textcolor{rule}{$\bullet$}\ }
+\newcommand{\context}[1]{\vspace{0.05em}\noindent{\small\itshape\color{muted}#1}\vspace{-0.1em}}
+
+\pagestyle{empty}
+\raggedright
+\linespread{1.0}\selectfont
+
+\begin{document}
+
+% ================= HEADER =================
+\begin{center}
+  {\Huge\bfseries\color{accent} Your Name}\\[0.35em]
+  {\large Your Title \textcolor{muted}{$\vert$} Second Title}\\[0.2em]
+  {\color{muted} Keyword \dotsep Keyword \dotsep Keyword \dotsep Keyword}
+\end{center}
+
+\vspace{0.4em}
+
+\begin{center}
+\colorbox{accent!7}{%
+  \parbox{\dimexpr\linewidth-2\fboxsep}{%
+    \centering\small
+    \href{mailto:you@example.com}{you@example.com}
+    \dotsep +00 0000000000
+    \dotsep City, Country\\[0.25em]
+    \href{https://linkedin.com/in/your-handle}{linkedin.com/in/your-handle}
+    \dotsep \href{https://your-portfolio.example}{your-portfolio.example}
+    \vspace{0.3em}
+  }%
+}
+\end{center}
+
+% ================= SUMMARY =================
+\section{Summary}
+Role with \textbf{N years} building <what>, end-to-end. Core stack: \textbf{A, B, C}. Currently building \textbf{<headline project, described generically>}. Previously <one quantified win>.
+
+% ================= SKILLS =================
+\section{Technical Skills}
+\begin{tabular}{@{}>{\bfseries\raggedright\arraybackslash}p{3.4cm}>{\raggedright\arraybackslash}p{14.2cm}@{}}
+Languages      & ... \\[0.15em]
+Frontend       & ... \\[0.15em]
+Backend        & ... \\[0.15em]
+Databases      & ... \\[0.15em]
+Cloud \& DevOps & ... \\
+\end{tabular}
+
+% ================= EXPERIENCE =================
+\section{Experience}
+
+\role{Company}{Title (Full-time)}{Mon YYYY -- Present \dotsep City}
+\context{One line describing the product, generic if the client is confidential}
+\begin{itemize}
+  \item Built \textbf{what} with <tech>, achieving \textbf{result}.
+  \item ...
+\end{itemize}
+
+% ================= EDUCATION =================
+\section{Education}
+\role{University}{Degree, Field}{YYYY}
+
+\end{document}
